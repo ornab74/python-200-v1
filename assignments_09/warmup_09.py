@@ -26,19 +26,19 @@ def get_client() -> Client:
     """Load Supabase credentials and return an authenticated client."""
     load_dotenv(ENV_PATH)
     url = os.getenv("SUPABASE_URL")
-    key = os.getenv("SUPABASE_KEY") or os.getenv("SUPABASE_PUBLISHABLE_KEY")
+    key = os.getenv("SUPABASE_SECRET_KEY")
     if not url or not key:
         raise RuntimeError(
-            "Missing SUPABASE_URL or SUPABASE_KEY/SUPABASE_PUBLISHABLE_KEY in .env"
+            "Missing SUPABASE_URL or SUPABASE_SECRET_KEY in .env"
         )
     return create_client(url, key)
 
 
 # Q3
 # Row Level Security controls which rows each database role or user may read and
-# change. It is disabled here so the course scripts can focus on the data pipeline
-# without first building authentication policies. I would keep RLS enabled for a
-# real multi-user application so one user could not read or edit another user's data.
+# change. It is enabled for these tables and public roles have no policies. This
+# local backend script uses a protected secret key, whose service role can perform
+# the course operations without making the database publicly accessible.
 
 
 # --- supabase-py CRUD ---

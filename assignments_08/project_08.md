@@ -2,9 +2,9 @@
 
 ## Part A: Supabase Setup
 
-The `python200` Supabase project is provisioned and its API credentials are configured. I created the `weather_raw` and `weather_enriched` tables through the Supabase Management API. A separate read-only verification confirmed all 11 required columns and confirmed that Row Level Security is disabled on both tables.
+The original `python200` Supabase project was provisioned with the required `weather_raw` and `weather_enriched` tables. That course configuration disabled Row Level Security and was later retired for security. The replacement setup in `setup_secure_supabase.sql` keeps the same schema while enabling RLS and denying public roles access.
 
-The local `.env` file is stored outside the repository. The repository's `.gitignore` also excludes `.env` files. It contains the project URL and API credentials. No credential is placed in this document or shown in the video.
+The local `.env` file is stored outside the repository. The repository's `.gitignore` also excludes `.env` files. Backend scripts require the secret server key and never embed it in source or show it in the video. The publishable key cannot access either weather table.
 
 ## Part B: Cloud Cost Analysis
 

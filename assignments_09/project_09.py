@@ -28,10 +28,10 @@ def get_client() -> Client:
     """Return a Supabase client using credentials from the protected .env file."""
     load_dotenv(ENV_PATH)
     url = os.getenv("SUPABASE_URL")
-    key = os.getenv("SUPABASE_KEY") or os.getenv("SUPABASE_PUBLISHABLE_KEY")
+    key = os.getenv("SUPABASE_SECRET_KEY")
     if not url or not key:
         raise RuntimeError(
-            "Missing SUPABASE_URL or SUPABASE_KEY/SUPABASE_PUBLISHABLE_KEY in .env"
+            "Missing SUPABASE_URL or SUPABASE_SECRET_KEY in .env"
         )
     return create_client(url, key)
 
