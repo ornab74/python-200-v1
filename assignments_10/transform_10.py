@@ -231,10 +231,26 @@ def verify_results() -> dict:
     return result
 
 
-# Summary review will be updated after the real LLM run. The review will identify
-# one recommendation that matches its weather and ML prediction especially well and
-# one weaker recommendation, then explain whether prompt ambiguity, borderline model
-# confidence, or missing context likely caused the weaker result.
+# Summary review:
+# January 2, 2023 was a good example. The LLM described the day as
+# excellent for running with mild temperatures and minimal wind.
+# The maximum temperature was 12.9 C, the minimum was 4.5 C,
+# precipitation was 0.6 mm, and maximum wind speed was 9.0 km/h.
+# The recommendation accurately reflects the weather measurements
+# and agrees with the classifier's True prediction.
+#
+# January 15, 2023 was a weaker example. The LLM described the day
+# as excellent for running with clear conditions and no precipitation.
+# Although precipitation was 0.0 mm, the maximum temperature was
+# only 5.2 C, the minimum was -1.7 C, and maximum wind speed was
+# 33.8 km/h. The recommendation overlooked the cold and strong wind.
+# Zero precipitation also does not necessarily mean clear skies.
+# The classifier predicted True with a probability of 1.0.
+# The LLM may have relied too heavily on that prediction and the
+# absence of precipitation instead of considering all four features.
+# A more specific prompt requiring consideration of temperature,
+# precipitation, and wind could produce a more balanced recommendation.
+# The LLM did not override the classifier's prediction.
 
 
 # --- Step 7: Prefect Flow ---

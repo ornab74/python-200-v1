@@ -6,8 +6,31 @@ LEFT JOIN weather_enriched AS enriched
 WHERE enriched.date IS NULL
 ORDER BY raw.date;
 
--- Before result: TO BE FILLED FROM THE LIVE DATABASE
--- After result: TO BE FILLED AFTER THE TRANSFORM
+-- Before result:
+-- Number of unmatched dates: 366
+-- First date: 2023-01-01
+-- Last date: 2026-11-28
+--
+-- The original pre-transform SQL output was not saved.
+-- The expected SQL result is supported by the initial Prefect log
+-- flow-20261209T034133Z.log, which recorded:
+-- Raw records: 366
+-- Already enriched: 0
+-- Processing this run: 366
+-- The date range comes from the Week 9 verification results.
+-- Since weather_enriched was empty, every raw date would have
+-- appeared in the LEFT JOIN query.
+-- After result:
+-- Number of unmatched dates: 0
+-- First date: N/A
+-- Last date: N/A
+--
+-- The initial flow successfully upserted 366 rows.
+-- Three subsequent flow runs each reported:
+-- Raw records: 366
+-- Already enriched: 366
+-- Processing this run: 0
+-- These results confirm that no dates remained pending enrichment.
 
 -- Query 2: Good vs. not good for running
 SELECT good_for_running, COUNT(*) AS day_count
